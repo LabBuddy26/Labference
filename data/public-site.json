@@ -3577,16 +3577,20 @@
     },
     "default_split": "sim_randomized",
     "description": "Evaluating how observed physical outcomes guide subsequent choices and how those choices translate into robotic laboratory actions.",
+    "hf_resource_access": {
+      "hf_dataset": "private",
+      "hf_simulator": "private"
+    },
     "links": {
       "code": "https://github.com/LabBuddy26/Labference",
       "contact": "",
       "dataset": "https://pan.baidu.com/s/1zyJL3zxHqI_j67hUkUF6lw",
       "documentation": "",
-      "hf_dataset": "",
+      "hf_dataset": "https://huggingface.co/datasets/LabBuddy26/Labference-Dataset",
       "hf_models": "",
-      "hf_simulator": "",
+      "hf_simulator": "https://huggingface.co/datasets/LabBuddy26/Labference-Simulation",
       "homepage": "https://labbuddy26.github.io/Labference/",
-      "huggingface": "",
+      "huggingface": "https://huggingface.co/LabBuddy26",
       "paper": "https://arxiv.org/abs/2610.35252"
     },
     "paper": {
