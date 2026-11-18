@@ -3578,8 +3578,8 @@
     "default_split": "sim_randomized",
     "description": "Evaluating how observed physical outcomes guide subsequent choices and how those choices translate into robotic laboratory actions.",
     "hf_resource_access": {
-      "hf_dataset": "private",
-      "hf_simulator": "private"
+      "hf_dataset": "public",
+      "hf_simulator": "public"
     },
     "links": {
       "code": "https://github.com/LabBuddy26/Labference",
