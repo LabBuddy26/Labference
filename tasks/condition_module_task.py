@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any, Dict
 
 import numpy as np
+from pxr import Sdf, UsdPhysics
 
 from .base_task import BaseTask
 
@@ -37,6 +38,19 @@ class ConditionModuleTask(BaseTask):
             path = str(obj_config["path"])
             if self.stage.GetPrimAtPath(path).IsValid():
                 self.randomize_object_position(path, obj_config["position_range"])
+
+    def setup_scene(self) -> None:
+        super().setup_scene()
+        joint_path = self.cfg.task.get("button_joint_path")
+        if joint_path:
+            joint = UsdPhysics.PrismaticJoint.Get(self.stage, str(joint_path))
+            base = str(self.cfg.task.button_target_path)
+            cap = str(self.cfg.task.button_path)
+            if not joint or not all(self.stage.GetPrimAtPath(p).IsValid() for p in (base, cap)):
+                raise RuntimeError("ConditionModule button assembly is incomplete")
+            joint.CreateBody0Rel().SetTargets([Sdf.Path(base)])
+            joint.CreateBody1Rel().SetTargets([Sdf.Path(cap)])
+            joint.CreateCollisionEnabledAttr(False).Set(False)
 
     def step(self) -> Dict[str, Any] | None:
         self.frame_idx += 1

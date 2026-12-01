@@ -33,10 +33,11 @@ condition_module_success:
   pick_lift_height_m: 0.12
   place_xy_tolerance_m: 0.02
   place_z_tolerance_m: 0.05
-  # The shared press controller adds 25 mm. Main used 21 mm.
-  button_press_target_offset_z_m: -0.004
+  # Limit downward travel relative to the button base.
+  button_press_target_offset_z_m: -0.006
   button_press_axis: 2
   button_press_displacement_m: 0.003
+  button_max_displacement_m: 0.014
 
 infer:
   action_space: "ee_pos"
@@ -71,6 +72,7 @@ task:
   beaker_path: "/World/beaker_03"
   button_path: "/World/heat_device/heat_device/ButtonTop"
   button_target_path: "/World/heat_device/heat_device/ButtonBase"
+  button_joint_path: "/World/heat_device/heat_device/ButtonJoint"
   obj_paths:
     - path: "/World/beaker_03"
       position_range: {x: [0.15, 0.20], y: [-0.30, -0.25], z: [0.72, 0.72]}

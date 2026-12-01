@@ -30,6 +30,7 @@ class PressZController(BaseController):
 
         self._cspace_controller = cspace_controller
         self._start = True
+        self._press_z = None
         self._position_threshold = 0.01 / get_stage_units()
 
     def forward(
@@ -38,7 +39,9 @@ class PressZController(BaseController):
         current_joint_positions: np.ndarray,
         gripper_control,
         end_effector_orientation: typing.Optional[np.ndarray] = None,
-        gripper_position: typing.Optional[np.ndarray] = None
+        gripper_position: typing.Optional[np.ndarray] = None,
+        stop_on_contact: bool = False,
+        approach_step_m: typing.Optional[float] = None,
     ) -> ArticulationAction:
         
         if self._start:
@@ -53,6 +56,20 @@ class PressZController(BaseController):
         if end_effector_orientation is None:
             end_effector_orientation = euler_angles_to_quat(np.array([0, np.pi, 0]))  
 
+        if self._event == 2 and approach_step_m is not None:
+            target_position = target_position.copy()
+            if stop_on_contact:
+                target_position[2] = max(
+                    target_position[2] + 0.08 / get_stage_units(), gripper_position[2]
+                ) - 0.025 / get_stage_units()
+            else:
+                if self._press_z is None:
+                    self._press_z = float(gripper_position[2]) - 0.025 / get_stage_units()
+                self._press_z = max(
+                    target_position[2],
+                    self._press_z - approach_step_m / get_stage_units(),
+                )
+                target_position[2] = self._press_z
         target_joint_positions = self._execute_phase(
             target_position,
             end_effector_orientation,
@@ -103,6 +120,7 @@ class PressZController(BaseController):
         self._cspace_controller.reset()
         self._event = 0
         self._t = 0
+        self._press_z = None
         if initial_offset is not None:
             self._initial_offset = initial_offset
         if events_dt is not None:

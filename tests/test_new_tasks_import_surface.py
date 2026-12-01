@@ -305,7 +305,7 @@ class NewTaskImportSurfaceTest(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn("[0.002, 0.002, 0.005, 1, 0.05, 0.01, 1]", text)
         self.assertIn("[0.002, 0.002, 0.005, 0.2, 0.05, 0.01, 0.1]", text)
-        self.assertIn("events_dt=[0.004, 0.01, 0.01]", text)
+        self.assertIn("events_dt=[0.004, 0.01, 0.002]", text)
         self.assertIn("np.radians([0, 90, 10])", text)
         self.assertIn("np.radians([0, 90, 30])", text)
         self.assertIn("np.radians([0, 90, 40])", text)
@@ -324,7 +324,7 @@ class NewTaskImportSurfaceTest(unittest.TestCase):
             'button_path: "/World/heat_device/heat_device/ButtonTop"', config
         )
         self.assertIn('button_target_path: "/World/heat_device/heat_device/ButtonBase"', config)
-        self.assertIn("button_press_target_offset_z_m: -0.004", config)
+        self.assertIn("button_press_target_offset_z_m: -0.006", config)
         self.assertIn("button_press_displacement_m: 0.003", config)
         self.assertNotIn("/World/heat_device/Root/heat_device/button", config)
 

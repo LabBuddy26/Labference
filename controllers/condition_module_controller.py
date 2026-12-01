@@ -86,7 +86,7 @@ class ConditionModuleTaskController(BaseController):
                 name="condition_module_press_rmpflow",
                 robot_articulation=robot,
             ),
-            events_dt=[0.004, 0.01, 0.01],
+            events_dt=[0.004, 0.01, 0.002],
         )
         self.active_controller = self.pick_controller1
 
@@ -129,7 +129,7 @@ class ConditionModuleTaskController(BaseController):
                 state["button_position"], dtype=np.float64
             )
             displacement = float(
-                current_button_position[axis] - self.initial_button_position[axis]
+                self.initial_button_position[axis] - current_button_position[axis]
             )
             self.max_button_press_displacement = max(
                 self.max_button_press_displacement, displacement
@@ -142,6 +142,12 @@ class ConditionModuleTaskController(BaseController):
         if self.current_phase == TaskPhase.FINISHED:
             self.reset_needed = True
             return None, True, self._last_success
+
+        button_limit = self.cfg.condition_module_success.get("button_max_displacement_m")
+        if button_limit is not None and self.initial_button_position is not None:
+            travel = np.linalg.norm(np.asarray(state["button_position"]) - self.initial_button_position)
+            if travel > float(button_limit):
+                return self._fail(f"Button escaped its travel limit: {travel:.4f} m")
 
         if self.active_controller.is_done():
             failure_reason = self._atomic_failure_reason()
@@ -166,7 +172,7 @@ class ConditionModuleTaskController(BaseController):
                     )
                     return self._advance(state)
                 return self._fail(failure_reason)
-            if self._main_compatible_collection:
+            if self._main_compatible_collection and self.current_phase != TaskPhase.PRESS:
                 return self._advance(state)
             if not self._check_phase_success(state):
                 if self.current_phase == TaskPhase.PRESS:
@@ -234,6 +240,11 @@ class ConditionModuleTaskController(BaseController):
                     "xyz", np.radians([0, 90, 40])
                 ).as_quat(),
                 gripper_position=state["gripper_position"],
+                stop_on_contact=(
+                    self.max_button_press_displacement
+                    >= float(self.cfg.condition_module_success.button_press_displacement_m)
+                ),
+                approach_step_m=0.001,
             )
         if self.current_phase == TaskPhase.PICKING2:
             return self.pick_controller2.forward(
