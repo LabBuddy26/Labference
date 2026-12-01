@@ -945,24 +945,24 @@
           {
             "scene_description_en": "The robot places a beaker on the condition module, actuates the button and returns the beaker to its starting area.",
             "title_en": "Condition module cycle",
-            "variant": "condition-module",
+            "variant": "condition-module-button-fix",
             "views": [
               {
                 "label_en": "Front camera",
-                "poster": "web_assets/task_media/l11-condition-module-front.webp",
-                "preview": "web_assets/task_media/l11-condition-module-front.mp4",
+                "poster": "web_assets/task_media/l11-condition-module-button-fix-front.webp",
+                "preview": "web_assets/task_media/l11-condition-module-button-fix-front.mp4",
                 "view_id": "front"
               },
               {
                 "label_en": "Wrist camera",
-                "poster": "web_assets/task_media/l11-condition-module-wrist.webp",
-                "preview": "web_assets/task_media/l11-condition-module-wrist.mp4",
+                "poster": "web_assets/task_media/l11-condition-module-button-fix-wrist.webp",
+                "preview": "web_assets/task_media/l11-condition-module-button-fix-wrist.mp4",
                 "view_id": "wrist"
               }
             ]
           }
         ],
-        "poster": "web_assets/task_media/l11-condition-module-front.webp"
+        "poster": "web_assets/task_media/l11-condition-module-button-fix-front.webp"
       },
       "name_en": "Operate a Condition Module",
       "object_ids": [
