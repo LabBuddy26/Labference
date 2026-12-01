@@ -225,7 +225,7 @@ class NewTaskImportSurfaceTest(unittest.TestCase):
         self.assertIn("class CentrifugeLoadTaskController(BaseController)", text)
         self.assertIn("PickController", text)
         self.assertIn("np.radians([0, 90, 30])", text)
-        self.assertIn("np.radians([0, 90, 80])", text)
+        self.assertIn("np.radians([0, 90, self.place_yaw_deg])", text)
         self.assertIn("np.radians([0, 90, 30])", text)
         self.assertIn("pre_place_z=self.place_pre_z_m", text)
         self.assertIn("place_offset_z=self.place_offset_z_m", text)
@@ -239,8 +239,9 @@ class NewTaskImportSurfaceTest(unittest.TestCase):
         self.assertIn("grasp_width_m: 0.001", config)
         self.assertIn("place_descent_tolerance_m: 0.004", config)
         self.assertIn("place_pre_z_m: 0.20", config)
-        self.assertIn("place_offset_z_m: 0.070", config)
-        self.assertIn("place_xy_compensation_m: [0.0, 0.0]", config)
+        self.assertIn("place_offset_z_m: 0.095", config)
+        self.assertIn("place_yaw_deg: 90", config)
+        self.assertIn("slot_mouth_m:", config)
         self.assertIn("CentrifugalMachine_mesh.usd", config)
         self.assertIn("preloaded_position: [0.0627004, 0.36812646, 0.82909817]", config)
         self.assertIn("target1_position: [0.041, 0.23, 0.8175]", config)
@@ -285,9 +286,10 @@ class NewTaskImportSurfaceTest(unittest.TestCase):
         )
 
     def test_new_collection_tasks_restore_the_stable_robot_start_pose(self) -> None:
+        for filename in ("level2_L03_singlepipetting.yaml", "level2_L05_formulation_spotting.yaml"):
+            text = (REPO_ROOT / "config" / filename).read_text(encoding="utf-8")
+            self.assertIn("collection_startup: {enabled: false}", text, filename)
         configs = (
-            "level2_L03_singlepipetting.yaml",
-            "level2_L05_formulation_spotting.yaml",
             "level2_L07_centrifuge_load.yaml",
             "level2_R06_centrifuge_load.yaml",
             "level2_R07_centrifuge_load.yaml",
@@ -319,9 +321,10 @@ class NewTaskImportSurfaceTest(unittest.TestCase):
             REPO_ROOT / "config" / "level4_L11_ConditionModule.yaml"
         ).read_text(encoding="utf-8")
         self.assertIn(
-            'button_path: "/World/heat_device/heat_device/button"', config
+            'button_path: "/World/heat_device/heat_device/ButtonTop"', config
         )
-        self.assertIn("button_press_target_offset_z_m: 0.002", config)
+        self.assertIn('button_target_path: "/World/heat_device/heat_device/ButtonBase"', config)
+        self.assertIn("button_press_target_offset_z_m: -0.004", config)
         self.assertIn("button_press_displacement_m: 0.003", config)
         self.assertNotIn("/World/heat_device/Root/heat_device/button", config)
 

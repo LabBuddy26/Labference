@@ -67,6 +67,7 @@ class ConditionModuleTaskController(BaseController):
             name="condition_module_place_controller_1",
             cspace_controller=self.rmp_controller,
             gripper=robot.gripper,
+            legacy_timed_progression=self._main_compatible_collection,
         )
         self.pick_controller2 = PickController(
             name="condition_module_pick_controller_2",
@@ -77,6 +78,7 @@ class ConditionModuleTaskController(BaseController):
             name="condition_module_place_controller_2",
             cspace_controller=self.rmp_controller,
             gripper=robot.gripper,
+            legacy_timed_progression=self._main_compatible_collection,
         )
         self.press_controller = PressZController(
             name="condition_module_press_controller",
@@ -164,6 +166,8 @@ class ConditionModuleTaskController(BaseController):
                     )
                     return self._advance(state)
                 return self._fail(failure_reason)
+            if self._main_compatible_collection:
+                return self._advance(state)
             if not self._check_phase_success(state):
                 if self.current_phase == TaskPhase.PRESS:
                     required = float(
@@ -213,13 +217,11 @@ class ConditionModuleTaskController(BaseController):
                 place_offset_z=0.02,
             )
         if self.current_phase == TaskPhase.PRESS:
-            if state.get("button_position") is None:
-                raise RuntimeError("ConditionModule state is missing button_position")
-            # PressZ's final waypoint is 25 mm above the supplied mesh center.
-            # Raise only this task's target so the wrist does not drive as far
-            # into the button/device. Do not alter the shared atomic controller.
+            target = state.get("button_target_position")
+            if target is None:
+                raise RuntimeError("ConditionModule state is missing button_target_position")
             button_target = np.asarray(
-                state["button_position"], dtype=np.float64
+                target, dtype=np.float64
             ).copy()
             button_target[2] += float(
                 self.cfg.condition_module_success.button_press_target_offset_z_m

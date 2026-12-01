@@ -22,6 +22,7 @@ class ConditionModuleTask(BaseTask):
         self.beaker_path = str(cfg.task.beaker_path)
         self.device_path = str(cfg.task.device_path)
         self.button_path = str(cfg.task.button_path)
+        self.button_target_path = cfg.task.get("button_target_path")
         self.source_obj = self.beaker_path
         self.target_path = self.device_path
         self._initial_button_position = None
@@ -68,6 +69,10 @@ class ConditionModuleTask(BaseTask):
                     None if self._initial_beaker_position is None else self._initial_beaker_position.copy()
                 ),
                 "button_position": button_position,
+                "button_target_position": (
+                    self.object_utils.get_object_xform_position(object_path=str(self.button_target_path))
+                    if self.button_target_path else button_position
+                ),
                 "initial_button_position": (
                     None if self._initial_button_position is None else self._initial_button_position.copy()
                 ),

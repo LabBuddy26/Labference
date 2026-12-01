@@ -38,6 +38,7 @@ class PickRController(BaseController):
         physics_dt: float = 1.0 / 60.0,
         grasp_position_threshold: float = 0.005,
         legacy_timed_progression: bool = False,
+        fixed_event_timing: bool = False,
     ) -> None:
         super().__init__(name=name)
         self._event = 0
@@ -60,6 +61,7 @@ class PickRController(BaseController):
         self._position_threshold = position_threshold
         self._grasp_position_threshold = float(grasp_position_threshold)
         self._legacy_timed_progression = bool(legacy_timed_progression)
+        self._fixed_event_timing = bool(fixed_event_timing)
         self._robot_position = None
 
 
@@ -159,7 +161,7 @@ class PickRController(BaseController):
             self._t += self._events_dt[event_before]
             if self._t >= 1.0:
                 if event_before in self._MOTION_EVENTS:
-                    if self._legacy_timed_progression:
+                    if self._legacy_timed_progression or self._fixed_event_timing:
                         self._event += 1
                         self._t = 0
                     else:
@@ -369,6 +371,8 @@ class PickRController(BaseController):
         )
 
     def _mark_event_reached(self) -> None:
+        if self._fixed_event_timing:
+            return
         self._event += 1
         self._t = 0
         self._event_reached = True

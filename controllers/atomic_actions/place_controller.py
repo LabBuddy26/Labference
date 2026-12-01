@@ -57,6 +57,7 @@ class PlaceController(BaseController):
         gripper_position: typing.Optional[np.ndarray] = None,
         pre_place_z: float = 0.2,
         place_offset_z: float = 0.05,
+        descent_xy_correction: typing.Optional[np.ndarray] = None,
     ) -> ArticulationAction:
 
         if self._start:
@@ -94,6 +95,8 @@ class PlaceController(BaseController):
         elif self._event == 1:
             self.target_position = place_position.copy()
             self.target_position[2] += place_offset_z / get_stage_units()
+            if descent_xy_correction is not None:
+                self.target_position[:2] += descent_xy_correction
             target_joint_positions = self._cspace_controller.forward(
                 target_end_effector_position=self.target_position,
                 target_end_effector_orientation=descent_orientation

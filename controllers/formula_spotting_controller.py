@@ -38,7 +38,7 @@ class FormulaSpottingTaskController(BaseController):
             name="pick_controller",
             cspace_controller=self.rmp_controller,
             events_dt=[0.004, 0.002, 0.01, 0.02, 0.01, 0.004, 0.01],
-            legacy_timed_progression=self._main_compatible_collection,
+            fixed_event_timing=True,
         )
         self.move_controller = MoveController(
             name="move_controller",

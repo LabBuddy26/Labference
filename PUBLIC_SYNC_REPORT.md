@@ -1,8 +1,8 @@
 # Public sync report
 
-- Internal source commit: `daa4fad0fd6f4ec47f1f4054c236915863cb3488`
+- Internal source commit: `0f8017a5940315885227affd5d1a198e06e26e3b`
 - Source worktree dirty: `false`
 - Public files: `521`
-- Content SHA-256: `9b64aa8594d8bb3d779477c42daeef3b5ffe4fa789062bb5917146e2077f1741`
+- Content SHA-256: `48c3325b4f1915ea5552727fa728644eba61dd6220b8a58cca851abc6820db6d`
 - Asset policy: unverified assets and derived media excluded
 - Git commit/push performed: `false`

@@ -21,8 +21,8 @@ target_path1: "/World/SamplePlaceBox"
 
 max_episodes: 200
 
-collection_startup: {drive_robot: true, ready_joint_positions: [0.0, -0.7854, 0.0, -2.3562, 0.0, 1.5708, 0.7854, 0.04, 0.04], warmup_steps: 120, stable_frames: 30, joint_velocity_threshold: 0.02, object_displacement_threshold: 0.0005, max_wait_steps: 600}
-collection_control: {main_compatible: true, grasp_width_m: 0.001}
+collection_startup: {enabled: false}
+collection_control: {main_compatible: true, grasp_width_m: 0.002}
 
 infer:
   action_space: "ee_pos"
@@ -96,7 +96,7 @@ task:
   obj_paths:
     - path: "/World/VialBottle"
       position_range:
-        x: [0.20, 0.24]
+        x: [0.25, 0.30]
         y: [-0.15, -0.1]
         z: [0.76, 0.76]
 

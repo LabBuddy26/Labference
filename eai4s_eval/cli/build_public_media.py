@@ -136,6 +136,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         dataset_root = (args.dataset_root or Path(manifest["dataset_root"])).expanduser().resolve()
         raw_root = args.raw_video_root.expanduser().resolve()
         for item in manifest.get("datasets") or []:
+            if "dataset" not in item:
+                continue  # This demo was exported directly from a collection recording.
             dataset_name = str(item["dataset"])
             copied: dict[str, Path] = {}
             for view in ("front", "wrist"):

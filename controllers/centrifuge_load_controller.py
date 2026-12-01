@@ -37,6 +37,7 @@ class CentrifugeLoadTaskController(BaseController):
         self.grasp_width_m = float(control_cfg.get("grasp_width_m", 0.001))
         self.place_pre_z_m = float(control_cfg.get("place_pre_z_m", 0.20))
         self.place_offset_z_m = float(control_cfg.get("place_offset_z_m", 0.070))
+        self.place_yaw_deg = float(control_cfg.get("place_yaw_deg", 80.0))
         self.place_xy_compensation_m = np.asarray(
             control_cfg.get("place_xy_compensation_m", [0.0, 0.0]),
             dtype=np.float64,
@@ -45,6 +46,7 @@ class CentrifugeLoadTaskController(BaseController):
             name="place_controller",
             cspace_controller=self.rmp_controller,
             gripper=robot.gripper,
+            events_dt=[0.003, 0.002, 0.08, 0.05, 0.01, 0.1],
             descent_position_threshold=float(
                 control_cfg.get("place_descent_tolerance_m", 0.004)
             ),
@@ -79,6 +81,21 @@ class CentrifugeLoadTaskController(BaseController):
         if self.current_phase == Phase.PLACING_NMR1:
             target = np.asarray(state["target_position"], dtype=np.float64)
             success_cfg = self.cfg.get("centrifuge_success", {})
+            mouth_xyz = success_cfg.get("slot_mouth_m")
+            if mouth_xyz is not None:
+                mouth = np.asarray(mouth_xyz, dtype=np.float64)
+                axis = R.from_quat(state["tube_quat_xyzw"]).apply([0, 0, 1])
+                if abs(axis[2]) < 0.985:
+                    return False
+                axis *= np.sign(axis[2])
+                tip = object_pos - axis * (float(success_cfg["tube_length_m"]) / 2)
+                at_mouth = object_pos + axis * ((mouth[2] - object_pos[2]) / axis[2])
+                return bool(
+                    np.linalg.norm(at_mouth[:2] - mouth[:2]) < 0.003
+                    and mouth[2] - tip[2] >= 0.008
+                    and tip[2] >= mouth[2] - 0.042
+                    and object_pos[2] + axis[2] * float(success_cfg["tube_length_m"]) / 2 > mouth[2]
+                )
             return bool(
                 np.linalg.norm(object_pos[:2] - target[:2])
                 < float(success_cfg.get("place_xy_tolerance_m", 0.02))
@@ -158,7 +175,7 @@ class CentrifugeLoadTaskController(BaseController):
                 ).as_quat(),
                 pre_offset_x=0.03,
                 pre_offset_z=0.10,
-                after_offset_z=0.30,
+                after_offset_z=0.20,
                 gripper_distances=self.grasp_width_m,
             )
         else:
@@ -166,16 +183,24 @@ class CentrifugeLoadTaskController(BaseController):
                 state["target_position"], dtype=np.float64
             ).copy()
             compensated_target[:2] += self.place_xy_compensation_m
+            correction = None
+            mouth = self.cfg.get("centrifuge_success", {}).get("slot_mouth_m")
+            if mouth is not None:
+                gripper_xy = np.asarray(state["gripper_position"], dtype=float)[:2]
+                tube_xy = np.asarray(state["object_position"], dtype=float)[:2]
+                desired_xy = np.asarray(mouth[:2]) + gripper_xy - tube_xy
+                correction = np.clip(desired_xy - compensated_target[:2], -0.015, 0.015)
             action = self.place_controller.forward(
                 place_position=compensated_target,
                 current_joint_positions=state["joint_positions"],
                 gripper_control=self.gripper_control,
                 end_effector_orientation=R.from_euler(
-                    "xyz", np.radians([0, 90, 80])
+                    "xyz", np.radians([0, 90, self.place_yaw_deg])
                 ).as_quat(),
                 gripper_position=state["gripper_position"],
                 pre_place_z=self.place_pre_z_m,
                 place_offset_z=self.place_offset_z_m,
+                descent_xy_correction=correction,
             )
 
         if action is not None:

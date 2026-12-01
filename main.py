@@ -138,6 +138,8 @@ def _build_collection_startup_gate(cfg):
     if str(getattr(cfg, "mode", "")) != "collect" or str(cfg.robot.type) != "franka":
         return None
     startup_cfg = cfg.get("collection_startup")
+    if startup_cfg is not None and not startup_cfg.get("enabled", True):
+        return None
     raw = OmegaConf.to_container(startup_cfg, resolve=True) if startup_cfg is not None else {}
     return CollectionStartupGate(CollectionStartupConfig.from_mapping(raw))
 

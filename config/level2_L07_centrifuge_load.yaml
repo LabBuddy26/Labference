@@ -36,10 +36,11 @@ collection_control:
   place_descent_tolerance_m: 0.004
   place_pre_z_m: 0.20
   # Keep the hand above the rotor while the grasped tube extends into the hole.
-  place_offset_z_m: 0.070
+  place_offset_z_m: 0.095
+  place_yaw_deg: 90
   # Side grasp offset measured at the release pose. Compensate the RMP end
   # frame so the tube centre, rather than the hand frame, is over the hole.
-  place_xy_compensation_m: [0.0, 0.0]
+  place_xy_compensation_m: [-0.0037, 0.00187]
 
 sub_object1: "/World/NMR_01"
 sub_object2: "/World/NMR_02"
@@ -49,6 +50,8 @@ target1_position: [0.041, 0.23, 0.8175]
 max_episodes: 200
 
 centrifuge_success:
+  slot_mouth_m: [0.03730, 0.23187, 0.86710]
+  tube_length_m: 0.05626
   pick_lift_height_m: 0.12
   place_xy_tolerance_m: 0.02
   place_z_tolerance_m: 0.04

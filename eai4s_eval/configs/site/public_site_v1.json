@@ -82,9 +82,9 @@
     "provider": "Baidu Netdisk"
   },
   "links": {
-    "huggingface": "",
-    "hf_dataset": "",
-    "hf_simulator": "",
+    "huggingface": "https://huggingface.co/LabBuddy26",
+    "hf_dataset": "https://huggingface.co/datasets/LabBuddy26/Labference-Dataset",
+    "hf_simulator": "https://huggingface.co/datasets/LabBuddy26/Labference-Simulation",
     "hf_models": "",
     "paper": "https://arxiv.org/abs/2610.35252",
     "code": "https://github.com/LabBuddy26/Labference",
@@ -92,6 +92,10 @@
     "dataset": "https://pan.baidu.com/s/1zyJL3zxHqI_j67hUkUF6lw",
     "documentation": "",
     "contact": ""
+  },
+  "hf_resource_access": {
+    "hf_dataset": "public",
+    "hf_simulator": "public"
   },
   "dataset_contract": {
     "robot": "Franka Panda",

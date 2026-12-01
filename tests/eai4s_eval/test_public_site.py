@@ -84,11 +84,11 @@ class PublicCatalogTest(unittest.TestCase):
         })
         demos = [demo for task in catalog["tasks"] for demo in task["media"]["demos"]]
         if load_public_site_config().get("public_media_enabled", True):
-            self.assertEqual(len(demos), 18)
+            self.assertEqual(len(demos), 21)
             self.assertEqual(
                 {task["task_id"] for task in catalog["tasks"] if task["media"]["demos"]},
                 {
-                    "L01", "L02", "L04", "L06", "L08", "L09", "L10", "L11", "L12",
+                    "L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08", "L09", "L10", "L11", "L12",
                     "R01", "R02", "R03", "R04", "R05", "R08", "R09", "R10", "R11",
                 },
             )
@@ -266,10 +266,15 @@ class PublicSiteRouteTest(unittest.TestCase):
 
     def test_huggingface_resources_can_be_enabled_independently(self) -> None:
         home = self.client.get('/').get_data(as_text=True)
-        self.assertIn('data-resource="huggingface" aria-disabled="true"', home)
+        self.assertIn('data-resource="huggingface" href="https://huggingface.co/LabBuddy26"', home)
+        data = self.client.get('/dataset/').get_data(as_text=True)
+        self.assertNotIn('· Private', data)
+        self.assertIn('Download the public Labference dataset and simulator', data)
+        self.assertIn('https://huggingface.co/datasets/LabBuddy26/Labference-Dataset', data)
+        self.assertIn('https://huggingface.co/datasets/LabBuddy26/Labference-Simulation', data)
         config = load_public_site_config()
         config['links'].update(huggingface='https://huggingface.co/collections/example/labference',
-                               hf_dataset='https://huggingface.co/datasets/example/Labference')
+                               hf_dataset='https://huggingface.co/datasets/example/Labference', hf_simulator='')
         with patch('eai4s_eval.public_site.load_public_site_config', return_value=config):
             home = self.client.get('/').get_data(as_text=True)
             data = self.client.get('/dataset/').get_data(as_text=True)

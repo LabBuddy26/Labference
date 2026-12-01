@@ -69,6 +69,7 @@ class CentrifugeLoadTask(BaseTask):
                 "nmr_02_size": self.object_utils.get_object_size(object_path=self.sub_object2),
                 "nmr_02_name": self.sub_object2.rsplit("/", 1)[-1],
                 "target_position": slots[0],
+                "tube_quat_xyzw": self.object_utils.get_transform_quat(self.sub_object1),
                 "target_02_position": slots[1],
             },
         )
