@@ -239,8 +239,28 @@
         "availability": "available",
         "failure_evaluation_en": "Wrong-target placement, object loss, unsafe contact, invalid scene state or timeout is recorded as a failure when applicable.",
         "media": {
-          "demos": [],
-          "poster": null
+          "demos": [
+            {
+              "scene_description_en": "In this simulation collection variant, the robot picks up a vial, moves it to the intermediate station and places it in the sample box.",
+              "title_en": "L03 collection demonstration",
+              "variant": "collection",
+              "views": [
+                {
+                  "label_en": "Front camera",
+                  "poster": "web_assets/task_media/l03-collection-front.webp",
+                  "preview": "web_assets/task_media/l03-collection-front.mp4",
+                  "view_id": "front"
+                },
+                {
+                  "label_en": "Wrist camera",
+                  "poster": "web_assets/task_media/l03-collection-wrist.webp",
+                  "preview": "web_assets/task_media/l03-collection-wrist.mp4",
+                  "view_id": "wrist"
+                }
+              ]
+            }
+          ],
+          "poster": "web_assets/task_media/l03-collection-front.webp"
         },
         "name_en": "Tip Installation and 100 µL Transfer",
         "object_ids": [
@@ -391,8 +411,28 @@
         "availability": "available",
         "failure_evaluation_en": "Wrong-target placement, object loss, unsafe contact, invalid scene state or timeout is recorded as a failure when applicable.",
         "media": {
-          "demos": [],
-          "poster": null
+          "demos": [
+            {
+              "scene_description_en": "In this simulation collection variant, the robot picks up a vial and moves through four target positions in sequence.",
+              "title_en": "L05 collection demonstration",
+              "variant": "collection",
+              "views": [
+                {
+                  "label_en": "Front camera",
+                  "poster": "web_assets/task_media/l05-collection-front.webp",
+                  "preview": "web_assets/task_media/l05-collection-front.mp4",
+                  "view_id": "front"
+                },
+                {
+                  "label_en": "Wrist camera",
+                  "poster": "web_assets/task_media/l05-collection-wrist.webp",
+                  "preview": "web_assets/task_media/l05-collection-wrist.mp4",
+                  "view_id": "wrist"
+                }
+              ]
+            }
+          ],
+          "poster": "web_assets/task_media/l05-collection-front.webp"
         },
         "name_en": "Four-Well Recipe Dispensing",
         "object_ids": [
@@ -549,8 +589,28 @@
         "availability": "available",
         "failure_evaluation_en": "Wrong-target placement, object loss, unsafe contact, invalid scene state or timeout is recorded as a failure when applicable.",
         "media": {
-          "demos": [],
-          "poster": null
+          "demos": [
+            {
+              "scene_description_en": "In this simulation collection variant, the robot picks up an NMR tube and inserts it into the centrifuge rotor beside a preloaded tube.",
+              "title_en": "L07 collection demonstration",
+              "variant": "collection",
+              "views": [
+                {
+                  "label_en": "Front camera",
+                  "poster": "web_assets/task_media/l07-collection-front.webp",
+                  "preview": "web_assets/task_media/l07-collection-front.mp4",
+                  "view_id": "front"
+                },
+                {
+                  "label_en": "Wrist camera",
+                  "poster": "web_assets/task_media/l07-collection-wrist.webp",
+                  "preview": "web_assets/task_media/l07-collection-wrist.mp4",
+                  "view_id": "wrist"
+                }
+              ]
+            }
+          ],
+          "poster": "web_assets/task_media/l07-collection-front.webp"
         },
         "name_en": "Load and Start a Centrifuge Preset",
         "object_ids": [

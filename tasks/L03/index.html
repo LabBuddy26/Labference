@@ -24,16 +24,22 @@
       <a data-nav="dataset" href="/Labference/dataset/">Dataset</a>
       <a data-nav="leaderboard" href="/Labference/leaderboard/">Leaderboard</a>
       <a data-nav="docs" href="/Labference/docs/">Docs</a>
-      
+
     </nav>
   </header>
 
   <main id="main-content">
-    
+
 <header class="page-hero"><div><a class="page-back" href="/Labference/tasks/" aria-label="Back to all tasks"><span aria-hidden="true">←</span> Back to tasks</a><p class="section-kicker">L03 · Long-Horizon Procedures</p><h1>Tip Installation and 100 µL Transfer</h1><p class="lede">Install a disposable tip, aspirate and dispense 100 microlitres in order, then discard the used tip.</p><span class="status">available</span></div></header>
 <div class="page-shell detail-grid">
   <div class="detail-main">
-    <div class="card-media detail-media"><span class="media-fallback">L03</span></div>
+
+    <section class="content-card task-demos"><p class="section-kicker">Scene demonstrations</p>
+      <article class="demo-variant"><div class="demo-copy"><h3>L03 collection demonstration</h3><p>In this simulation collection variant, the robot picks up a vial, moves it to the intermediate station and places it in the sample box.</p></div><div class="demo-grid">
+        <figure class="demo-view"><div class="demo-video-shell"><video muted loop playsinline autoplay preload="auto" tabindex="0" poster="/Labference/static/web_assets/task_media/l03-collection-front.webp" data-autoplay-video aria-label="L03 collection demonstration — Front camera"><source src="/Labference/static/web_assets/task_media/l03-collection-front.mp4" type="video/mp4"></video></div><figcaption>Front camera</figcaption></figure><figure class="demo-view"><div class="demo-video-shell"><video muted loop playsinline autoplay preload="auto" tabindex="0" poster="/Labference/static/web_assets/task_media/l03-collection-wrist.webp" data-autoplay-video aria-label="L03 collection demonstration — Wrist camera"><source src="/Labference/static/web_assets/task_media/l03-collection-wrist.mp4" type="video/mp4"></video></div><figcaption>Wrist camera</figcaption></figure>
+      </div></article>
+    </section>
+
     <section class="content-card"><p class="section-kicker">Official evaluation</p><h2>Success Rate and scoring</h2><div class="score-bar" style="--weight: 40%"><span></span><small>Completion · 40%</small></div><div class="score-bar" style="--weight: 30%"><span></span><small>Sequence quality · 30%</small></div><div class="score-bar" style="--weight: 20%"><span></span><small>Subgoal completion · 20%</small></div><div class="score-bar" style="--weight: 10%"><span></span><small>Efficiency · 10%</small></div><p class="detail-note"><strong>Success Rate:</strong> Completion and task-specific quality are evaluated from independent simulator state rather than controller phase completion.</p><p class="detail-note"><strong>Hard failures:</strong> Wrong-target placement, object loss, unsafe contact, invalid scene state or timeout is recorded as a failure when applicable.</p><p class="detail-note"><strong>Quality score:</strong> Quality scoring is not implemented yet for this task.</p></section>
   </div>
   <aside class="detail-side">
