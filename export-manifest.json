@@ -1,10 +1,10 @@
 {
   "schema_version": "labbench_static_export/v1",
-  "generated_at": "2026-12-01T08:45:51.024086+00:00",
+  "generated_at": "2026-12-01T09:17:49.740685+00:00",
   "base_url": "/Labference",
   "page_count": 60,
   "console_included": false,
   "public_media_included": true,
   "media_file_count": 125,
-  "media_bytes": 18873710
+  "media_bytes": 21547491
 }

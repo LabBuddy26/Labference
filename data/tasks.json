@@ -499,7 +499,7 @@
       "media": {
         "demos": [
           {
-            "scene_description_en": "Three calibration weights are grasped in sequence and placed separately on the laboratory balance.",
+            "scene_description_en": "The robot picks up three calibration weights in sequence and places them on the laboratory balance.",
             "title_en": "Three-weight measurement",
             "variant": "scale-weights",
             "views": [
@@ -767,7 +767,7 @@
       "media": {
         "demos": [
           {
-            "scene_description_en": "The robot opens the device, loads two beakers without collision and activates the physical control button.",
+            "scene_description_en": "The robot opens the device, places two beakers inside and presses the control button.",
             "title_en": "Device loading sequence",
             "variant": "device-program",
             "views": [
@@ -943,7 +943,7 @@
       "media": {
         "demos": [
           {
-            "scene_description_en": "A beaker is loaded onto the condition module, the control is pressed and the beaker is returned to its starting location.",
+            "scene_description_en": "The robot places a beaker on the condition module, actuates the button and returns the beaker to its starting area.",
             "title_en": "Condition module cycle",
             "variant": "condition-module",
             "views": [
