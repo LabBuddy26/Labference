@@ -42,6 +42,21 @@
       ],
       "collection_hz": 10,
       "config_path": "eai4s_eval/centrifuge_v2/configs/hard.json",
+      "detail_demo": {
+        "kind": "scene_preview",
+        "views": [
+          {
+            "label_en": "Front camera",
+            "poster": "web_assets/task_media/special/centrifuge-hard-detail-front.webp",
+            "preview": "web_assets/task_media/special/centrifuge-hard-detail-front.mp4"
+          },
+          {
+            "label_en": "Wrist camera",
+            "poster": "web_assets/task_media/special/centrifuge-hard-detail-wrist.webp",
+            "preview": "web_assets/task_media/special/centrifuge-hard-detail-wrist.mp4"
+          }
+        ]
+      },
       "difficulty": "hard",
       "family": "centrifuge_v2",
       "family_label_en": "Centrifuge opposite-slot",
@@ -105,6 +120,31 @@
       ],
       "collection_hz": 10,
       "config_path": "eai4s_eval/weighing_v1/configs/hard.json",
+      "detail_demo": {
+        "kind": "collection",
+        "views": [
+          {
+            "label_en": "Front camera",
+            "poster": "web_assets/task_media/special/weighing-hard-detail-front.webp",
+            "preview": "web_assets/task_media/special/weighing-hard-detail-front.mp4"
+          },
+          {
+            "label_en": "Wrist camera",
+            "poster": "web_assets/task_media/special/weighing-hard-detail-wrist.webp",
+            "preview": "web_assets/task_media/special/weighing-hard-detail-wrist.mp4"
+          },
+          {
+            "label_en": "Scale display",
+            "poster": "web_assets/task_media/special/weighing-hard-detail-display.webp",
+            "preview": "web_assets/task_media/special/weighing-hard-detail-display.mp4"
+          },
+          {
+            "label_en": "Weights camera",
+            "poster": "web_assets/task_media/special/weighing-hard-detail-weights.webp",
+            "preview": "web_assets/task_media/special/weighing-hard-detail-weights.mp4"
+          }
+        ]
+      },
       "difficulty": "hard",
       "family": "weighing_v1",
       "family_label_en": "Feedback weighing",
@@ -163,6 +203,21 @@
       ],
       "collection_hz": 20,
       "config_path": "eai4s_eval/rack_recall_v4/configs/hard_same_cap.json",
+      "detail_demo": {
+        "kind": "scene_preview",
+        "views": [
+          {
+            "label_en": "Front camera",
+            "poster": "web_assets/task_media/special/rack-same-cap-detail-front.webp",
+            "preview": "web_assets/task_media/special/rack-same-cap-detail-front.mp4"
+          },
+          {
+            "label_en": "Wrist camera",
+            "poster": "web_assets/task_media/special/rack-same-cap-detail-wrist.webp",
+            "preview": "web_assets/task_media/special/rack-same-cap-detail-wrist.mp4"
+          }
+        ]
+      },
       "difficulty": "hard",
       "family": "rack_recall_v4",
       "family_label_en": "Rack placement recall",
@@ -221,6 +276,21 @@
       ],
       "collection_hz": 10,
       "config_path": "eai4s_eval/device_operation_v1/configs/hard.json",
+      "detail_demo": {
+        "kind": "collection",
+        "views": [
+          {
+            "label_en": "Front camera",
+            "poster": "web_assets/task_media/special/device-operation-hard-detail-front.webp",
+            "preview": "web_assets/task_media/special/device-operation-hard-detail-front.mp4"
+          },
+          {
+            "label_en": "Wrist camera",
+            "poster": "web_assets/task_media/special/device-operation-hard-detail-wrist.webp",
+            "preview": "web_assets/task_media/special/device-operation-hard-detail-wrist.mp4"
+          }
+        ]
+      },
       "difficulty": "hard",
       "family": "device_operation_v1",
       "family_label_en": "Drying-oven operation cycle",
